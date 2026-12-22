@@ -34,4 +34,4 @@ lake build Challenge Solution
 
 ## License and Attribution
 
-Licensed under the MIT License ([LICENSE](LICENSE)). Builds on the MIT-licensed Lean `4.36.0` gluing, 15-bit trie, and walk-lemma framework of Felix Kamieth (`brainsandmolecules/sunflower-c49a`) and the Kirschenman-Du-Gupta-Arifuddin-Kamieth lineage; see [NOTICE.md](NOTICE.md) and [THIRD_PARTY_NOTICES-upstream.md](THIRD_PARTY_NOTICES-upstream.md).
+Licensed under CC-BY-NC-SA-4.0 ([LICENSE](LICENSE)), matching the upstream Lean `4.36.0` gluing, 15-bit trie, and walk-lemma framework of Felix Kamieth (`brainsandmolecules/sunflower-c49a`) and the Kirschenman-Du-Gupta-Arifuddin-Kamieth lineage; see [NOTICE.md](NOTICE.md) and [THIRD_PARTY_NOTICES-upstream.md](THIRD_PARTY_NOTICES-upstream.md).
