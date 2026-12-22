@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 proof of C_49a > 1571689857342118635 / 10^18 for 3-sunflower-free capacity"
+  description: "Lean 4.36.0 + Mathlib formalization proving C_49 > 1571689857342118635 / 10^18 = 1.571689857342118635 for the Erdos-Szemeredi 3-sunflower-free capacity (Constant 49a of teorth/optimizationproblems). Certifies a 31-state, 15-bit automaton (260 non-empty transitions, 9,200 words, 8,419 allowed state triples) and an exact 24-digit integer Collatz-Wielandt Perron sub-eigenvector in Lean's kernel via 128 pure-kernel decide +kernel shards, proving both recordBound < sunflowerCapacity and the eventual exponential lower bound recordBound ^ n < maxSunflowerFree n."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+
+sources:
+  - title: "Erdos-Szemeredi 3-sunflower-free capacity (Constant 49a)"
+    authors:
+      - "Terence Tao and contributors"
+    id: "https://teorth.github.io/optimizationproblems/constants/49a.html"
+    type: "other"
+    location: "https://teorth.github.io/optimizationproblems/constants/49a.html"
+    relationship: "formalizes"
+    note: "Defines Constant 49a (sunflowerCapacity = limsup_{n -> infinity} maxSunflowerFree(n)^(1/n)). This formalization proves the unconditional strict lower bound 1571689857342118635 / 10^18 < sunflowerCapacity."
+  - title: "31-state 15-bit automaton lower bound C_49 > 1.571689857342118635 for 3-sunflower-free capacity ([Tir2026-49a-v3])"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/36145852a466166667bde9b4e20c1f2c1ad2bd4a/C_49a_v4"
+    type: "other"
+    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/36145852a466166667bde9b4e20c1f2c1ad2bd4a/C_49a_v4"
+    relationship: "formalizes"
+    author_endorsement: "authored"
+    note: "Source 31-state, 15-bit automaton (automaton.txt) and 24-digit integer Collatz-Wielandt certificate (certificate.json) formalized in this repository."
+  - title: "26-state 15-bit automaton Lean 4.36.0 formalization for C_49a ([Kamieth2026-49a])"
+    authors:
+      - "Felix Kamieth"
+    id: "https://github.com/brainsandmolecules/sunflower-c49a/tree/c1eb7c12438eadd4b1d1f81e02e7335fd45189cf/lean"
+    type: "other"
+    location: "https://github.com/brainsandmolecules/sunflower-c49a/tree/c1eb7c12438eadd4b1d1f81e02e7335fd45189cf/lean"
+    relationship: "background"
+    note: "MIT-licensed Lean 4.36.0 gluing, 15-bit trie, and walk-lemma framework (building on the Kirschenman-Du-Gupta-Arifuddin-Kamieth lineage) adapted here to the 31-state automaton and certificate of [Tir2026-49a-v3]."
+
+status:
+  scope: "Proves C49aSunflower.c49a_sunflower_lower_bound in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] and zero sorry or native_decide."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "C49aSunflower.c49a_sunflower_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents converted the 31-state, 15-bit automaton and 24-digit integer Collatz-Wielandt certificate of [Tir2026-49a-v3] into C49a/Data.lean, updated the state-indexing constant and record bound in C49a/Defs.lean, C49a/CheckBase.lean, and C49a/Proof.lean, and packaged Challenge.lean, Solution.lean, comparator.json, and formalization.yaml on top of the MIT-licensed Lean 4.36.0 gluing and trie framework of [Kamieth2026-49a]. The author directed the 31-state automaton expansion and certificate construction, reviewed the IsThreeSunflower, IsThreeSunflowerFree, maxSunflowerFree, sunflowerCapacity, and c49a_sunflower_lower_bound definitions and statement against Constant 49a of teorth/optimizationproblems, and verified the final Lean 4.36.0 kernel build and axiom audit."
